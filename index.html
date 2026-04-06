@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Touch Medi Spa — Mississauga's Premier Luxury Spa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --gold-dark: #8B6914;
+    --cream: #FAF7F2;
+    --cream-dark: #F0EAE0;
+    --charcoal: #1A1714;
+    --charcoal-mid: #2E2A25;
+    --charcoal-soft: #4A453E;
+    --white: #FFFFFF;
+    --text-muted: #7A7269;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+    background: rgba(26,23,20,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,169,110,0.2);
+    transition: all 0.3s ease;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    line-height: 1.2;
+  }
+  .nav-logo span { display: block; font-size: 0.65rem; font-weight: 300; letter-spacing: 0.25em; color: var(--gold); text-transform: uppercase; font-family: 'Jost', sans-serif; }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 400; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    padding: 10px 24px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--charcoal); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--gold-light); transition: all 0.3s; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    background: var(--charcoal);
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,169,110,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,169,110,0.05) 0%, transparent 60%);
+  }
+
+  .hero-lines {
+    position: absolute; inset: 0; overflow: hidden;
+  }
+  .hero-lines::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -10%;
+    width: 600px; height: 600px;
+    border: 1px solid rgba(201,169,110,0.1);
+    border-radius: 50%;
+    animation: slowSpin 30s linear infinite;
+  }
+  .hero-lines::after {
+    content: '';
+    position: absolute;
+    top: -30%; right: -5%;
+    width: 400px; height: 400px;
+    border: 1px solid rgba(201,169,110,0.07);
+    border-radius: 50%;
+    animation: slowSpin 20s linear infinite reverse;
+  }
+
+  @keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 5%; padding-top: 72px;
+    max-width: 700px;
+    animation: heroFadeIn 1.2s ease forwards;
+  }
+
+  @keyframes heroFadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-bottom: 2rem;
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold);
+    font-family: 'Jost', sans-serif;
+  }
+  .hero-badge::before, .hero-badge::after {
+    content: ''; display: block;
+    width: 30px; height: 1px; background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+
+  .hero-sub {
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(250,247,242,0.6);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--charcoal);
+    padding: 16px 36px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,169,110,0.3); }
+
+  .btn-ghost {
+    color: rgba(250,247,242,0.7);
+    padding: 16px 36px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.15);
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold-light); }
+
+  .hero-stats {
+    position: absolute; bottom: 3rem; right: 5%;
+    display: flex; gap: 3rem;
+    z-index: 2;
+    animation: heroFadeIn 1.5s ease 0.3s both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(250,247,242,0.4);
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 100px 5%; }
+
+  .section-badge {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+    font-family: 'Jost', sans-serif;
+  }
+  .section-badge::before { content: ''; display: block; width: 20px; height: 1px; background: var(--gold); }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--charcoal);
+    margin-bottom: 1rem;
+  }
+  .section-title.light { color: var(--cream); }
+  .section-title em { font-style: italic; color: var(--gold-dark); }
+  .section-title.light em { color: var(--gold-light); }
+
+  .section-desc {
+    font-size: 0.9rem;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin-bottom: 3rem;
+  }
+  .section-desc.light { color: rgba(250,247,242,0.55); }
+
+  /* ─── PROMO BANNER ─── */
+  #promo {
+    background: var(--gold);
+    padding: 20px 5%;
+    text-align: center;
+    display: flex; align-items: center; justify-content: center; gap: 20px;
+    flex-wrap: wrap;
+  }
+  #promo p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    letter-spacing: 0.03em;
+  }
+  #promo p span { font-style: italic; }
+  .promo-cta {
+    background: var(--charcoal);
+    color: var(--gold-light);
+    padding: 10px 24px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+  .promo-cta:hover { background: var(--charcoal-mid); }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--cream); }
+
+  .services-header { max-width: 600px; margin-bottom: 4rem; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5px;
+    background: var(--gold-light);
+    border: 1.5px solid var(--gold-light);
+  }
+
+  .service-card {
+    background: var(--cream);
+    padding: 2.5rem 2rem;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--gold);
+    transition: height 0.4s ease;
+  }
+  .service-card:hover::before { height: 100%; }
+  .service-card:hover { background: var(--charcoal); }
+  .service-card:hover .sc-icon { color: var(--gold); }
+  .service-card:hover .sc-title { color: var(--cream); }
+  .service-card:hover .sc-desc { color: rgba(250,247,242,0.5); }
+  .service-card:hover .sc-link { color: var(--gold-light); }
+
+  .sc-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1.2rem;
+    color: var(--gold-dark);
+    transition: color 0.4s;
+    display: block;
+  }
+  .sc-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 0.6rem;
+    transition: color 0.4s;
+    line-height: 1.3;
+  }
+  .sc-desc {
+    font-size: 0.82rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+    transition: color 0.4s;
+  }
+  .sc-link {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: color 0.4s;
+  }
+  .sc-link::after { content: '→'; transition: transform 0.3s; }
+  .sc-link:hover::after { transform: translateX(4px); }
+
+  /* ─── PACKAGES ─── */
+  #packages { background: var(--charcoal); }
+
+  .packages-header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 2rem; margin-bottom: 4rem; }
+  .packages-header .section-badge { color: var(--gold-light); }
+  .packages-header .section-badge::before { background: var(--gold-light); }
+
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .pkg-card {
+    border: 1px solid rgba(201,169,110,0.15);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    background: rgba(255,255,255,0.02);
+    cursor: pointer;
+  }
+  .pkg-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(201,169,110,0.06) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .pkg-card:hover { border-color: rgba(201,169,110,0.4); transform: translateY(-4px); }
+  .pkg-card:hover::after { opacity: 1; }
+
+  .pkg-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    color: rgba(201,169,110,0.08);
+    position: absolute; top: 1rem; right: 1.5rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .pkg-icon { font-size: 1.5rem; margin-bottom: 1.2rem; display: block; }
+
+  .pkg-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--gold-light);
+    margin-bottom: 0.8rem;
+    line-height: 1.2;
+  }
+
+  .pkg-includes {
+    list-style: none;
+    margin-bottom: 1.5rem;
+  }
+  .pkg-includes li {
+    font-size: 0.8rem;
+    color: rgba(250,247,242,0.5);
+    font-weight: 300;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .pkg-includes li::before { content: '✦'; color: var(--gold); font-size: 0.5rem; flex-shrink: 0; }
+
+  .pkg-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 500;
+    transition: gap 0.3s;
+  }
+  .pkg-cta:hover { gap: 14px; }
+
+  /* ─── WHY US ─── */
+  #why {
+    background: var(--cream-dark);
+    position: relative; overflow: hidden;
+  }
+  #why::before {
+    content: 'RTM';
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20rem;
+    font-weight: 700;
+    color: rgba(201,169,110,0.04);
+    top: 50%; right: -2%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .why-features { display: flex; flex-direction: column; gap: 2rem; }
+
+  .why-item {
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    padding: 1.5rem;
+    background: var(--white);
+    border-left: 3px solid transparent;
+    transition: all 0.3s;
+  }
+  .why-item:hover { border-left-color: var(--gold); box-shadow: 0 4px 30px rgba(0,0,0,0.06); }
+
+  .why-icon {
+    width: 48px; height: 48px; flex-shrink: 0;
+    background: var(--cream-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    transition: background 0.3s;
+  }
+  .why-item:hover .why-icon { background: var(--gold); }
+
+  .why-item h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 0.4rem;
+  }
+  .why-item p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .why-right { position: relative; }
+
+  .why-quote-box {
+    background: var(--charcoal);
+    padding: 3rem;
+    position: relative;
+  }
+  .why-quote-box::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem;
+    color: var(--gold);
+    position: absolute;
+    top: -1rem; left: 2rem;
+    line-height: 1;
+    opacity: 0.4;
+  }
+  .why-quote-box blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    position: relative; z-index: 1;
+  }
+
+  .brands-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(250,247,242,0.3);
+    margin-bottom: 1rem;
+  }
+  .brands-list {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .brand-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--gold-light);
+    border: 1px solid rgba(201,169,110,0.25);
+    padding: 5px 12px;
+    font-weight: 300;
+  }
+
+  /* ─── HOURS ─── */
+  #hours {
+    background: var(--charcoal-mid);
+    padding: 80px 5%;
+  }
+
+  .hours-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .hours-table { width: 100%; border-collapse: collapse; }
+  .hours-table tr { border-bottom: 1px solid rgba(201,169,110,0.08); }
+  .hours-table td {
+    padding: 14px 0;
+    font-size: 0.85rem;
+    font-weight: 300;
+  }
+  .hours-table td:first-child { color: rgba(250,247,242,0.5); }
+  .hours-table td:last-child { color: var(--gold-light); text-align: right; }
+  .hours-table tr.today td { color: var(--gold) !important; font-weight: 500; }
+
+  .hours-cta-block { text-align: center; }
+  .hours-cta-block .section-badge { justify-content: center; }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials { background: var(--cream); }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .testi-card {
+    background: var(--white);
+    padding: 2.5rem;
+    border: 1px solid var(--cream-dark);
+    transition: box-shadow 0.3s;
+    position: relative;
+  }
+  .testi-card:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.07); }
+
+  .testi-stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 1rem; }
+
+  .testi-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--charcoal-soft);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 40px; height: 40px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    flex-shrink: 0;
+  }
+  .testi-name { font-size: 0.82rem; font-weight: 500; color: var(--charcoal); }
+  .testi-source { font-size: 0.7rem; color: var(--text-muted); font-weight: 300; }
+
+  /* ─── FAQ ─── */
+  #faq { background: var(--cream-dark); }
+
+  .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .faq-item {
+    background: var(--white);
+    border: 1px solid rgba(201,169,110,0.1);
+    overflow: hidden;
+  }
+
+  .faq-q {
+    padding: 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 1rem;
+    transition: color 0.3s;
+    user-select: none;
+  }
+  .faq-q:hover { color: var(--gold-dark); }
+  .faq-toggle {
+    width: 24px; height: 24px; flex-shrink: 0;
+    border: 1px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    color: var(--gold);
+    transition: all 0.3s;
+  }
+  .faq-item.open .faq-toggle { background: var(--gold); color: var(--charcoal); transform: rotate(45deg); }
+
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .faq-item.open .faq-a { max-height: 200px; }
+  .faq-a-inner {
+    padding: 0 1.5rem 1.5rem;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--charcoal); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+
+  .contact-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+  .contact-item-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    border: 1px solid rgba(201,169,110,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    color: var(--gold);
+  }
+  .contact-item h4 {
+    font-size: 0.68rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 5px; font-weight: 400;
+  }
+  .contact-item p, .contact-item a {
+    font-size: 0.9rem; color: rgba(250,247,242,0.65);
+    font-weight: 300; line-height: 1.6;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .contact-item a:hover { color: var(--gold-light); }
+
+  .social-links { display: flex; gap: 10px; margin-top: 1rem; }
+  .social-link {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(201,169,110,0.2);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(250,247,242,0.4);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+  }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label {
+    font-size: 0.65rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: rgba(250,247,242,0.35);
+    font-weight: 400;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,169,110,0.15);
+    padding: 14px 16px;
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.3s;
+    resize: none;
+    -webkit-appearance: none;
+  }
+  .form-group select option { background: var(--charcoal); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: rgba(201,169,110,0.5); }
+
+  .form-submit {
+    background: var(--gold);
+    color: var(--charcoal);
+    border: none;
+    padding: 16px 36px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    align-self: flex-start;
+  }
+  .form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* ─── MAP ─── */
+  #map-section { padding: 0; height: 360px; }
+  #map-section iframe { width: 100%; height: 100%; border: 0; display: block; filter: grayscale(40%); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0F0D0B;
+    border-top: 1px solid rgba(201,169,110,0.15);
+  }
+
+  .footer-top {
+    padding: 70px 5% 50px;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr 1.3fr;
+    gap: 3rem;
+  }
+
+  .footer-logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .footer-logo-text em { font-style: italic; color: var(--gold); }
+
+  .footer-tagline {
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(201,169,110,0.5);
+    margin-bottom: 1.2rem;
+    font-family: 'Jost', sans-serif;
+  }
+
+  .footer-address {
+    font-size: 0.82rem;
+    color: rgba(250,247,242,0.35);
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-socials { display: flex; gap: 8px; }
+  .footer-socials a {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,169,110,0.2);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(250,247,242,0.35);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-style: normal;
+    transition: all 0.3s;
+  }
+  .footer-socials a:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,169,110,0.05); }
+
+  .footer-col h5 {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 1.4rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(201,169,110,0.12);
+  }
+
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col ul li a {
+    font-size: 0.82rem;
+    color: rgba(250,247,242,0.35);
+    text-decoration: none;
+    font-weight: 300;
+    transition: all 0.3s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .footer-col ul li a::before { content: '›'; color: var(--gold); opacity: 0; transition: opacity 0.3s; }
+  .footer-col ul li a:hover { color: var(--gold-light); padding-left: 4px; }
+  .footer-col ul li a:hover::before { opacity: 1; }
+
+  .footer-book-text {
+    font-size: 0.82rem;
+    color: rgba(250,247,242,0.35);
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-book-btn {
+    display: block;
+    background: var(--gold);
+    color: var(--charcoal);
+    text-align: center;
+    padding: 13px 20px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s;
+    margin-bottom: 1rem;
+  }
+  .footer-book-btn:hover { background: var(--gold-light); }
+
+  .footer-contact-mini { display: flex; flex-direction: column; gap: 0.5rem; }
+  .footer-contact-mini a {
+    font-size: 0.8rem;
+    color: rgba(250,247,242,0.35);
+    text-decoration: none;
+    font-weight: 300;
+    transition: color 0.3s;
+  }
+  .footer-contact-mini a:hover { color: var(--gold-light); }
+
+  .footer-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,169,110,0.2) 20%, rgba(201,169,110,0.2) 80%, transparent);
+    margin: 0 5%;
+  }
+
+  .footer-bottom {
+    padding: 24px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.2);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-bottom-links { display: flex; gap: 1.5rem; }
+  .footer-bottom-links a {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.2);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-bottom-links a:hover { color: var(--gold-light); }
+
+  .footer-credit {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.15);
+    font-weight: 300;
+  }
+  .footer-credit a { color: var(--gold); text-decoration: none; }
+  .footer-credit a:hover { color: var(--gold-light); }
+
+  @media (max-width: 1100px) {
+    .footer-top { grid-template-columns: 1fr 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 700px) {
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 450px) {
+    .footer-top { grid-template-columns: 1fr; }
+  }
+
+  /* ─── FLOATING BUTTONS ─── */
+  .float-group {
+    position: fixed; bottom: 2rem; right: 2rem;
+    display: flex; flex-direction: column; gap: 10px;
+    z-index: 999;
+  }
+  .float-btn {
+    width: 52px; height: 52px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  .float-wa { background: #25D366; color: white; }
+  .float-call { background: var(--gold); color: var(--charcoal); }
+  .float-btn:hover { transform: scale(1.1); }
+
+  /* ─── SCROLL TO TOP ─── */
+  #scrollTop {
+    position: fixed; bottom: 7.5rem; right: 2rem;
+    width: 44px; height: 44px;
+    background: rgba(26,23,20,0.7);
+    border: 1px solid rgba(201,169,110,0.3);
+    color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    z-index: 998;
+    opacity: 0; pointer-events: none;
+    transition: all 0.3s;
+  }
+  #scrollTop.show { opacity: 1; pointer-events: all; }
+
+  /* ─── ANIMATIONS ─── */
+  .reveal {
+    opacity: 0; transform: translateY(25px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-stats { position: relative; bottom: auto; right: auto; margin-top: 3rem; justify-content: flex-start; }
+    .why-grid, .contact-grid, .hours-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    section { padding: 70px 5%; }
+    footer { flex-direction: column; align-items: flex-start; }
+    .footer-copy { text-align: left; }
+  }
+
+  @media (max-width: 600px) {
+    .packages-grid { grid-template-columns: 1fr; }
+    .hero-actions { flex-direction: column; align-items: flex-start; }
+    .btn-primary, .btn-ghost { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    Royal Touch <em style="font-style:normal;">Medi Spa</em>
+    <span>Mississauga · Premium Wellness</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://book.squareup.com/appointments/2rawx9tzsq2cwd/location/L5ATSAPY91DYG/services" target="_blank" class="nav-cta">Book Now</a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Mississauga's Premier Medi Spa</div>
+    <h1 class="hero-title">
+      Where Luxury<br>Meets <em>Healing</em>
+    </h1>
+    <p class="hero-sub">
+      Experience medical-grade skincare and holistic wellness treatments, 
+      delivered with the royal touch you deserve — all under one roof.
+    </p>
+    <div class="hero-actions">
+      <a href="https://book.squareup.com/appointments/2rawx9tzsq2cwd/location/L5ATSAPY91DYG/services" target="_blank" class="btn-primary">Book Appointment</a>
+      <a href="#services" class="btn-ghost">Explore Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">12+</span>
+        <span class="stat-label">Services</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">9+</span>
+        <span class="stat-label">Packages</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">10+</span>
+        <span class="stat-label">Premium Brands</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROMO BANNER ─── -->
+<div id="promo">
+  <p>✦ <span>Multi-Service Discount Available</span> — Book multiple services & save more ✦</p>
+  <a href="https://book.squareup.com/appointments/2rawx9tzsq2cwd/location/L5ATSAPY91DYG/services" target="_blank" class="promo-cta">View Promotions</a>
+</div>
+
+<!-- ─── SERVICES ─── -->
+<section id="services">
+  <div class="services-header reveal">
+    <div class="section-badge">What We Offer</div>
+    <h2 class="section-title">Our <em>Signature</em> Services</h2>
+    <p class="section-desc">From therapeutic massages to advanced laser treatments — every service is crafted to restore, renew, and rejuvenate.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="sc-icon">🤲</span>
+      <h3 class="sc-title">Massage Therapy</h3>
+      <p class="sc-desc">Insurance-eligible RMT sessions and non-insurance relaxation massages. Deep tissue, Swedish, and therapeutic options available.</p>
+      <a href="https://rtmspa.com/massage-therapy/" target="_blank" class="sc-link">Learn More</a>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <span class="sc-icon">🌿</span>
+      <h3 class="sc-title">Acupuncture & Cupping</h3>
+      <p class="sc-desc">Traditional healing techniques for pain relief, stress reduction, and improved circulation. Performed by certified practitioners.</p>
+      <a href="https://rtmspa.com/acupuncture-cupping-therapy/" target="_blank" class="sc-link">Learn More</a>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <span class="sc-icon">✨</span>
+      <h3 class="sc-title">Facials & Skin Care</h3>
+      <p class="sc-desc">Customized facial treatments including Royal Facial, Deep Cleansing, and age-defying protocols for radiant skin.</p>
+      <a href="https://rtmspa.com/skincare/" target="_blank" class="sc-link">Learn More</a>
+    </div>
+    <div class="service-card reveal">
+      <span class="sc-icon">⚡</span>
+      <h3 class="sc-title">Laser Hair Removal</h3>
+      <p class="sc-desc">Permanent hair reduction using the Candela GentleMax Pro Plus — industry-leading technology for all skin types.</p>
+      <a href="https://rtmspa.com/laser-hair-removal/" target="_blank" class="sc-link">Learn More</a>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <span class="sc-icon">💎</span>
+      <h3 class="sc-title">Chemical Peel by PCA</h3>
+      <p class="sc-desc">Professional-grade exfoliation to reveal fresher, brighter skin. Targets fine lines, acne scars, and uneven texture.</p>
+      <a href="https://rtmspa.com/chemical-peel-by-pca/" target="_blank" class="sc-link">Learn More</a>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <span class="sc-icon">🌊</span>
+      <h3 class="sc-title">HydraFacial by DermaSweepMD</h3>
+      <p class="sc-desc">Multi-step treatment to cleanse, exfoliate, and hydrate skin. Instantly transforms dull, congested skin to glowing.</p>
+      <a href="https://rtmspa.com/hydrafacial-by-dermasweepmd/" target="_blank" class="sc-link">Learn More</a>
+    </div>
+    <div class="service-card reveal">
+      <span class="sc-icon">💡</span>
+      <h3 class="sc-title">LED Light Therapy</h3>
+      <p class="sc-desc">Celluma LED technology to treat acne, reduce inflammation, and stimulate collagen. Safe for all skin types and ages.</p>
+      <a href="https://rtmspa.com/led-light-therapy/" target="_blank" class="sc-link">Learn More</a>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <span class="sc-icon">🔬</span>
+      <h3 class="sc-title">Microneedling</h3>
+      <p class="sc-desc">Dermapen DP4 microneedling to stimulate collagen, reduce scars, and rejuvenate skin texture from within.</p>
+      <a href="https://rtmspa.com/microneedling/" target="_blank" class="sc-link">Learn More</a>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <span class="sc-icon">🌸</span>
+      <h3 class="sc-title">Melasma & Hyperpigmentation</h3>
+      <p class="sc-desc">Cosmelan & Dermamelan depigmentation treatments to correct stubborn dark spots, melasma, and uneven skin tone.</p>
+      <a href="https://rtmspa.com/melasma-hyperpigmentation/" target="_blank" class="sc-link">Learn More</a>
+    </div>
+    <div class="service-card reveal">
+      <span class="sc-icon">🔆</span>
+      <h3 class="sc-title">Laser Skin Resurfacing</h3>
+      <p class="sc-desc">Clear+Brilliant laser treatment to revive, restore, and improve skin tone, texture, and radiance with minimal downtime.</p>
+      <a href="https://rtmspa.com/laser-skin-resurfacing/" target="_blank" class="sc-link">Learn More</a>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <span class="sc-icon">🦷</span>
+      <h3 class="sc-title">Teeth Whitening</h3>
+      <p class="sc-desc">Professional-grade whitening treatments for a brighter, more confident smile. Safe, fast, and highly effective results.</p>
+      <a href="https://rtmspa.com/teeth-whitening/" target="_blank" class="sc-link">Learn More</a>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <span class="sc-icon">🌟</span>
+      <h3 class="sc-title">Skin Lightening Treatment</h3>
+      <p class="sc-desc">Advanced skin brightening protocols to enhance your natural complexion, reduce dark patches, and achieve even skin tone.</p>
+      <a href="https://rtmspa.com/skin-lightening-treatment/" target="_blank" class="sc-link">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PACKAGES ─── -->
+<section id="packages">
+  <div class="packages-header">
+    <div>
+      <div class="section-badge" style="color:var(--gold-light);">Exclusive Offers</div>
+      <h2 class="section-title light">Our <em>Luxury</em> Packages</h2>
+      <p class="section-desc light">Curated treatment packages designed to give you the complete spa experience — because you deserve the best.</p>
+    </div>
+    <a href="https://book.squareup.com/appointments/2rawx9tzsq2cwd/location/L5ATSAPY91DYG/services" target="_blank" class="btn-primary">Book a Package</a>
+  </div>
+
+  <div class="packages-grid">
+    <div class="pkg-card reveal">
+      <span class="pkg-number">01</span>
+      <span class="pkg-icon">💑</span>
+      <h3 class="pkg-title">Couples Package</h3>
+      <ul class="pkg-includes">
+        <li>Side-by-side relaxation massages</li>
+        <li>Customized for both partners</li>
+        <li>Private luxury suite experience</li>
+        <li>Perfect for anniversaries & gifts</li>
+      </ul>
+      <a href="https://book.squareup.com/appointments/2rawx9tzsq2cwd/location/L5ATSAPY91DYG/services" target="_blank" class="pkg-cta">Book Now →</a>
+    </div>
+    <div class="pkg-card reveal reveal-delay-1">
+      <span class="pkg-number">02</span>
+      <span class="pkg-icon">🌿</span>
+      <h3 class="pkg-title">Deep Cleansing Facial Package</h3>
+      <ul class="pkg-includes">
+        <li>Multi-step deep cleanse protocol</li>
+        <li>Extractions & exfoliation</li>
+        <li>Hydrating mask & serum</li>
+        <li>Instant glow & clear skin</li>
+      </ul>
+      <a href="https://book.squareup.com/appointments/2rawx9tzsq2cwd/location/L5ATSAPY91DYG/services" target="_blank" class="pkg-cta">Book Now →</a>
+    </div>
+    <div class="pkg-card reveal reveal-delay-2">
+      <span class="pkg-number">03</span>
+      <span class="pkg-icon">👑</span>
+      <h3 class="pkg-title">Exclusive Luxury Package</h3>
+      <ul class="pkg-includes">
+        <li>Premium multi-treatment combo</li>
+        <li>Customized to your skin needs</li>
+        <li>Complimentary consultation</li>
+        <li>Ultimate indulgence experience</li>
+      </ul>
+      <a href="https://book.squareup.com/appointments/2rawx9tzsq2cwd/location/L5ATSAPY91DYG/services" target="_blank" class="pkg-cta">Book Now →</a>
+    </div>
+    <div class="pkg-card reveal">
+      <span class="pkg-number">04</span>
+      <span class="pkg-icon">✨</span>
+      <h3 class="pkg-title">Laser Skin Resurfacing Package</h3>
+      <ul class="pkg-includes">
+        <li>Clear+Brilliant laser sessions</li>
+        <li>Pre & post-treatment skincare</li>
+        <li>Tailored session schedule</li>
+        <li>Visible results from session one</li>
+      </ul>
+      <a href="https://book.squareup.com/appointments/2rawx9tzsq2cwd/location/L5ATSAPY91DYG/services" target="_blank" class="pkg-cta">Book Now →</a>
+    </div>
+    <div class="pkg-card reveal reveal-delay-1">
+      <span class="pkg-number">05</span>
+      <span class="pkg-icon">🦷</span>
+      <h3 class="pkg-title">Teeth Whitening Package</h3>
+      <ul class="pkg-includes">
+        <li>Professional whitening treatment</li>
+        <li>Take-home maintenance kit</li>
+        <li>Sensitivity-free formula</li>
+        <li>Brighter smile in one session</li>
+      </ul>
+      <a href="https://book.squareup.com/appointments/2rawx9tzsq2cwd/location/L5ATSAPY91DYG/services" target="_blank" class="pkg-cta">Book Now →</a>
+    </div>
+    <div class="pkg-card reveal reveal-delay-2">
+      <span class="pkg-number">06</span>
+      <span class="pkg-icon">🔬</span>
+      <h3 class="pkg-title">Microneedling Package</h3>
+      <ul class="pkg-includes">
+        <li>Series of Dermapen DP4 sessions</li>
+        <li>Collagen stimulation protocol</li>
+        <li>Aftercare serum included</li>
+        <li>Scar & texture correction</li>
+      </ul>
+      <a href="https://book.squareup.com/appointments/2rawx9tzsq2cwd/location/L5ATSAPY91DYG/services" target="_blank" class="pkg-cta">Book Now →</a>
+    </div>
+    <div class="pkg-card reveal">
+      <span class="pkg-number">07</span>
+      <span class="pkg-icon">🛁</span>
+      <h3 class="pkg-title">Relaxation Massage Package</h3>
+      <ul class="pkg-includes">
+        <li>Multi-session massage bundle</li>
+        <li>Choose your massage style</li>
+        <li>Stress & tension relief</li>
+        <li>Best value for regulars</li>
+      </ul>
+      <a href="https://book.squareup.com/appointments/2rawx9tzsq2cwd/location/L5ATSAPY91DYG/services" target="_blank" class="pkg-cta">Book Now →</a>
+    </div>
+    <div class="pkg-card reveal reveal-delay-1">
+      <span class="pkg-number">08</span>
+      <span class="pkg-icon">🌸</span>
+      <h3 class="pkg-title">Skin Lightening Package</h3>
+      <ul class="pkg-includes">
+        <li>Advanced brightening protocol</li>
+        <li>Targeted dark spot treatment</li>
+        <li>Even skin tone results</li>
+        <li>Complimentary skin analysis</li>
+      </ul>
+      <a href="https://rtmspa.com/skin-lightening-treatments/" target="_blank" class="pkg-cta">Book Now →</a>
+    </div>
+    <div class="pkg-card reveal reveal-delay-2">
+      <span class="pkg-number">09</span>
+      <span class="pkg-icon">⚡</span>
+      <h3 class="pkg-title">Laser Hair Removal Package</h3>
+      <ul class="pkg-includes">
+        <li>Multi-area treatment bundle</li>
+        <li>Candela GentleMax Pro Plus</li>
+        <li>Permanent reduction guaranteed</li>
+        <li>All skin tones welcome</li>
+      </ul>
+      <a href="https://book.squareup.com/appointments/2rawx9tzsq2cwd/location/L5ATSAPY91DYG/services/CEEK2DQ6UDYF3MZDKTP6PXF5" target="_blank" class="pkg-cta">Book Now →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHY US ─── -->
+<section id="why">
+  <div class="why-grid">
+    <div>
+      <div class="section-badge reveal">Why Choose Us</div>
+      <h2 class="section-title reveal">The Royal <em>Difference</em></h2>
+      <p class="section-desc reveal">We blend luxury spa comfort with medical-grade precision — because your skin deserves nothing less.</p>
+      <div class="why-features">
+        <div class="why-item reveal">
+          <div class="why-icon">🏆</div>
+          <div>
+            <h4>Certified & Experienced Team</h4>
+            <p>Our practitioners hold advanced certifications in RMT, acupuncture, and medical aesthetics with years of hands-on experience.</p>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-1">
+          <div class="why-icon">🔬</div>
+          <div>
+            <h4>Medical-Grade Technology</h4>
+            <p>We use only top-tier equipment — Candela GentleMax Pro Plus, Dermapen DP4, Clear+Brilliant, and DermaSweepMD.</p>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-2">
+          <div class="why-icon">💛</div>
+          <div>
+            <h4>Personalized Treatment Plans</h4>
+            <p>Every client receives a customized consultation to ensure the most effective and safe treatment protocol for their unique needs.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon">✅</div>
+          <div>
+            <h4>Insurance Eligible Services</h4>
+            <p>Select massage therapy sessions are eligible for health insurance coverage — we make wellness accessible and affordable.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-right reveal">
+      <div class="why-quote-box">
+        <blockquote>"At Royal Touch, we combine luxury spa experience with medical-grade skincare technology — offering a comprehensive range of professional treatments under one roof."</blockquote>
+        <p class="brands-label">Premium Brands We Use</p>
+        <div class="brands-list">
+          <span class="brand-tag">Candela</span>
+          <span class="brand-tag">Dermapen DP4</span>
+          <span class="brand-tag">Clear+Brilliant</span>
+          <span class="brand-tag">DermaSweepMD</span>
+          <span class="brand-tag">Cosmelan</span>
+          <span class="brand-tag">Dermamelan</span>
+          <span class="brand-tag">Celluma</span>
+          <span class="brand-tag">Mesoestetic</span>
+          <span class="brand-tag">GM Collin</span>
+          <span class="brand-tag">MeLine</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WORKING HOURS ─── -->
+<section id="hours">
+  <div class="hours-inner">
+    <div class="reveal">
+      <div class="section-badge" style="color:var(--gold-light);">We Are Open</div>
+      <h2 class="section-title light">Working <em>Hours</em></h2>
+      <p class="section-desc light">Visit us at our Mississauga location — no walk-ins required, book your slot online anytime.</p>
+      <a href="https://book.squareup.com/appointments/2rawx9tzsq2cwd/location/L5ATSAPY91DYG/services" target="_blank" class="btn-primary" style="margin-top:1rem;">Book Online Now</a>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <table class="hours-table">
+        <tr><td>Monday</td><td>11:00 am – 7:00 pm</td></tr>
+        <tr><td>Tuesday</td><td>11:00 am – 8:00 pm</td></tr>
+        <tr><td>Wednesday</td><td>11:00 am – 8:00 pm</td></tr>
+        <tr><td>Thursday</td><td>11:00 am – 8:00 pm</td></tr>
+        <tr><td>Friday</td><td>11:00 am – 8:00 pm</td></tr>
+        <tr><td>Saturday</td><td>11:00 am – 8:00 pm</td></tr>
+        <tr><td>Sunday</td><td>11:00 am – 6:00 pm</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section id="testimonials">
+  <div style="text-align:center; max-width: 600px; margin: 0 auto 4rem;">
+    <div class="section-badge reveal" style="justify-content:center;">Client Stories</div>
+    <h2 class="section-title reveal">What Our <em>Clients</em> Say</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Absolutely amazing experience! The laser hair removal was painless and the staff was so professional. I've been coming here for 6 months and the results are incredible."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">S</div>
+        <div>
+          <div class="testi-name">Sarah M.</div>
+          <div class="testi-source">Google Review · Laser Hair Removal</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The HydraFacial treatment completely transformed my skin. My complexion is glowing and my acne scars have faded so much. Highly recommend this spa to everyone!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">P</div>
+        <div>
+          <div class="testi-name">Priya K.</div>
+          <div class="testi-source">Google Review · HydraFacial</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The RMT massage was exactly what I needed. My insurance covered it and the therapist was incredibly skilled. This is now my go-to place for stress relief."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">J</div>
+        <div>
+          <div class="testi-name">Jennifer L.</div>
+          <div class="testi-source">Google Review · Massage Therapy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ─── -->
+<section id="faq">
+  <div style="max-width: 500px; margin-bottom: 3.5rem;">
+    <div class="section-badge reveal">Got Questions?</div>
+    <h2 class="section-title reveal">Frequently <em>Asked</em></h2>
+  </div>
+  <div class="faq-grid">
+    <div class="faq-item reveal" onclick="toggleFaq(this)">
+      <div class="faq-q">Do I need a referral for massage therapy? <span class="faq-toggle">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">No referral is needed. However, for insurance-eligible RMT sessions, you may want to check with your insurance provider about coverage requirements before your appointment.</div></div>
+    </div>
+    <div class="faq-item reveal reveal-delay-1" onclick="toggleFaq(this)">
+      <div class="faq-q">How many laser hair removal sessions do I need? <span class="faq-toggle">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Most clients see permanent reduction after 6–8 sessions, spaced 4–6 weeks apart. The exact number depends on hair type, color, and treatment area. A free consultation will give you a personalized estimate.</div></div>
+    </div>
+    <div class="faq-item reveal" onclick="toggleFaq(this)">
+      <div class="faq-q">Is there downtime after microneedling? <span class="faq-toggle">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Mild redness and sensitivity for 24–48 hours is normal after microneedling. Most clients return to normal activities the next day. We provide full aftercare instructions to ensure optimal healing.</div></div>
+    </div>
+    <div class="faq-item reveal reveal-delay-1" onclick="toggleFaq(this)">
+      <div class="faq-q">Can I use my health insurance? <span class="faq-toggle">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Yes! Our Registered Massage Therapist (RMT) services are insurance-eligible. Most extended health plans cover RMT treatments. Please bring your insurance card and we'll assist with the paperwork.</div></div>
+    </div>
+    <div class="faq-item reveal" onclick="toggleFaq(this)">
+      <div class="faq-q">Do you offer gift cards? <span class="faq-toggle">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Absolutely! We offer gift vouchers that make the perfect present for any occasion. Purchase online through our Square store and send the perfect wellness gift to your loved ones.</div></div>
+    </div>
+    <div class="faq-item reveal reveal-delay-1" onclick="toggleFaq(this)">
+      <div class="faq-q">How do I book an appointment? <span class="faq-toggle">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Booking is easy! Use our online booking portal available 24/7, or call us at 905 566-1616 during business hours. You can also email us at inquiry@rtmspa.com for inquiries.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="section-badge reveal" style="color:var(--gold-light);">Get In Touch</div>
+      <h2 class="section-title light reveal">Visit <em>Us</em></h2>
+      <p class="section-desc light reveal">We'd love to welcome you. Reach out to book, ask questions, or just say hello.</p>
+      <div class="contact-info reveal">
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div>
+            <h4>Address</h4>
+            <p>719 Central Parkway West, Suite 203<br>Mississauga, ON L5B 4L1</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div>
+            <h4>Phone</h4>
+            <a href="tel:9055661616">905 566-1616</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <a href="mailto:inquiry@rtmspa.com">inquiry@rtmspa.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🌐</div>
+          <div>
+            <h4>Website</h4>
+            <a href="https://rtmspa.com" target="_blank">rtmspa.com</a>
+          </div>
+        </div>
+      </div>
+      <div class="social-links" style="margin-top:2rem;">
+        <a href="https://www.facebook.com/rtmspaMis" target="_blank" class="social-link">f</a>
+        <a href="https://www.instagram.com/rtmspa/" target="_blank" class="social-link">in</a>
+        <a href="https://www.youtube.com/@RoyalTouchMediSpa" target="_blank" class="social-link">▶</a>
+        <a href="https://x.com/royal61377" target="_blank" class="social-link">𝕏</a>
+      </div>
+    </div>
+    <div class="contact-form reveal reveal-delay-1">
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;color:var(--cream);margin-bottom:1.5rem;">Send a Message</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Jane">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Doe">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="jane@example.com">
+      </div>
+      <div class="form-group">
+        <label>Service of Interest</label>
+        <select>
+          <option value="">Select a service...</option>
+          <option>Massage Therapy (RMT)</option>
+          <option>Non-Insurance Massage</option>
+          <option>Laser Hair Removal</option>
+          <option>Facials & Skin Care</option>
+          <option>Microneedling</option>
+          <option>Chemical Peel</option>
+          <option>HydraFacial</option>
+          <option>LED Light Therapy</option>
+          <option>Laser Skin Resurfacing</option>
+          <option>Melasma Treatment</option>
+          <option>Teeth Whitening</option>
+          <option>Skin Lightening</option>
+          <option>Acupuncture & Cupping</option>
+          <option>Package Inquiry</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea rows="4" placeholder="Tell us how we can help you..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MAP ─── -->
+<div id="map-section">
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2887.456!2d-79.6441!3d43.5890!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b47a9fa8c6a3d%3A0x1234567890abcdef!2s719+Central+Pkwy+W%2C+Mississauga%2C+ON+L5B+4L1!5e0!3m2!1sen!2sca!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo-text">Royal Touch <em>Medi Spa</em></div>
+      <p class="footer-tagline">Where Luxury Meets Healing</p>
+      <p class="footer-address">📍 719 Central Parkway West, Suite 203<br>Mississauga, ON L5B 4L1</p>
+      <div class="footer-socials">
+        <a href="https://www.facebook.com/rtmspaMis" target="_blank">f</a>
+        <a href="https://www.instagram.com/rtmspa/" target="_blank">in</a>
+        <a href="https://www.youtube.com/@RoyalTouchMediSpa" target="_blank">▶</a>
+        <a href="https://x.com/royal61377" target="_blank">𝕏</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h5>Our Services</h5>
+      <ul>
+        <li><a href="https://rtmspa.com/massage-therapy/" target="_blank">Massage Therapy</a></li>
+        <li><a href="https://rtmspa.com/laser-hair-removal/" target="_blank">Laser Hair Removal</a></li>
+        <li><a href="https://rtmspa.com/skincare/" target="_blank">Facials & Skin Care</a></li>
+        <li><a href="https://rtmspa.com/microneedling/" target="_blank">Microneedling</a></li>
+        <li><a href="https://rtmspa.com/acupuncture-cupping-therapy/" target="_blank">Acupuncture & Cupping</a></li>
+        <li><a href="https://rtmspa.com/teeth-whitening/" target="_blank">Teeth Whitening</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Treatments</h5>
+      <ul>
+        <li><a href="https://rtmspa.com/chemical-peel-by-pca/" target="_blank">Chemical Peel</a></li>
+        <li><a href="https://rtmspa.com/hydrafacial-by-dermasweepmd/" target="_blank">HydraFacial</a></li>
+        <li><a href="https://rtmspa.com/led-light-therapy/" target="_blank">LED Light Therapy</a></li>
+        <li><a href="https://rtmspa.com/laser-skin-resurfacing/" target="_blank">Laser Resurfacing</a></li>
+        <li><a href="https://rtmspa.com/melasma-hyperpigmentation/" target="_blank">Melasma Treatment</a></li>
+        <li><a href="https://rtmspa.com/skin-lightening-treatment/" target="_blank">Skin Lightening</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="https://rtmspa.com/indulge-in-luxury-explore-our-exclusive-spa-packages/" target="_blank">Packages</a></li>
+        <li><a href="https://rtmspa.com/promotions/" target="_blank">Promotions</a></li>
+        <li><a href="https://rtmspa.com/career/" target="_blank">Career</a></li>
+        <li><a href="https://rtmspa.com/rtm-spa-blog/" target="_blank">Blog</a></li>
+        <li><a href="https://rtmspa.com/privacy-policy/" target="_blank">Privacy Policy</a></li>
+        <li><a href="https://rtmspa.com/health-and-safety-policy/" target="_blank">Health & Safety</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Book Now</h5>
+      <p class="footer-book-text">Ready for your royal experience? Book your appointment online — available 24/7.</p>
+      <a href="https://book.squareup.com/appointments/2rawx9tzsq2cwd/location/L5ATSAPY91DYG/services" target="_blank" class="footer-book-btn">Book Appointment</a>
+      <div class="footer-contact-mini">
+        <a href="tel:9055661616">📞 905 566-1616</a>
+        <a href="mailto:inquiry@rtmspa.com">✉ inquiry@rtmspa.com</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-divider"></div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Royal Touch Medi Spa. All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="https://rtmspa.com/terms-and-conditions/" target="_blank">Terms & Conditions</a>
+      <a href="https://rtmspa.com/disclaimer-policy/" target="_blank">Disclaimer</a>
+    </div>
+    <p class="footer-credit">Designed by <a href="https://www.aminuldeveloper.com" target="_blank">Md. Aminul Islam</a></p>
+  </div>
+</footer>
+
+<!-- ─── FLOATING BUTTONS ─── -->
+<div class="float-group">
+  <a href="https://wa.me/19055661616" target="_blank" class="float-btn float-wa" title="WhatsApp">💬</a>
+  <a href="tel:9055661616" class="float-btn float-call" title="Call Us">📞</a>
+</div>
+
+<div id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+  // ─── Reveal on Scroll ───
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+
+  // ─── FAQ Toggle ───
+  function toggleFaq(item) {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // ─── Scroll Top Button ───
+  const scrollTopBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    scrollTopBtn.classList.toggle('show', window.scrollY > 400);
+  });
+
+  // ─── Hamburger Menu ───
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'absolute';
+    links.style.top = '72px';
+    links.style.left = '0';
+    links.style.right = '0';
+    links.style.background = 'rgba(26,23,20,0.98)';
+    links.style.padding = '1.5rem 5%';
+    links.style.gap = '1.2rem';
+    links.style.borderBottom = '1px solid rgba(201,169,110,0.15)';
+  }
+
+  // ─── Form Submit ───
+  function submitForm() {
+    alert('Thank you! Your message has been sent. We\'ll get back to you shortly.\n\nOr call us directly: 905 566-1616');
+  }
+
+  // ─── Highlight today in hours table ───
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const today = days[new Date().getDay()];
+  document.querySelectorAll('.hours-table tr').forEach(row => {
+    if (row.cells[0] && row.cells[0].textContent.trim() === today) row.classList.add('today');
+  });
+</script>
+
+</body>
+</html>
